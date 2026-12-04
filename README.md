@@ -1,3 +1,4 @@
+<a href="https://lounge.ai/@aimirah"><img src="https://lounge.ai/api/badge/aimirah" alt="Nur Amirah Mohd Kamil on AI Lounge" height="28"></a>
 <div align="center">
 
 <img src="stardust-banner.svg" alt="Nur Amirah Mohd Kamil — AI Systems Engineer and Founder of MI4 Inc." width="840">
