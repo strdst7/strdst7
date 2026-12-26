@@ -1,8 +1,9 @@
 name: Generate arcade animation
 
 on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
+  schedule:
+    # 00:00 and 12:00 UTC (every 12 hours)
+    - cron: "0 */12 * * *"
 
   workflow_dispatch:
 
