@@ -1,27 +1,45 @@
 name: Update Stellar Progress
+
 on:
   schedule:
-    - cron: "15 16 * * *"   # 16:15 UTC = 00:15 MYT, daily
-  workflow_dispatch:         # manual trigger from the Actions tab
+    # 15 16 * * * UTC = 00:15 MYT, daily
+    - cron: "15 16 * * *"
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: stellar-progress
+  cancel-in-progress: false
+
 jobs:
   regenerate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      # Pinned to immutable commit SHAs (see the trailing version comments).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
+
       - name: Generate star chart (GraphQL mode — exact stats)
-        run: python stellar_stats.py
+        run: python3 stellar_stats.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: strdst7
+
       - name: Commit if changed
         run: |
+          set -euo pipefail
           git config user.name "stellar-progress-bot"
           git config user.email "actions@users.noreply.github.com"
           git add stellar-progress.svg
-          git diff --cached --quiet || git commit -m "chore: refresh stellar progress [skip ci]"
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "chore: refresh stellar progress [skip ci]"
           git push
